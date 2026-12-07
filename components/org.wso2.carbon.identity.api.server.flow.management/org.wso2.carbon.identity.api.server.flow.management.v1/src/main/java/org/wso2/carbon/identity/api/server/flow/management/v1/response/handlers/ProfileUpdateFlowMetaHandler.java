@@ -29,7 +29,6 @@ import java.util.List;
 import java.util.Set;
 
 import static org.wso2.carbon.identity.api.server.flow.management.v1.constants.FlowEndpointConstants.END_USER_ATTRIBUTE_PROFILE;
-import static org.wso2.carbon.identity.api.server.flow.management.v1.constants.FlowEndpointConstants.Executors.PASSWORD_PROVISIONING_EXECUTOR;
 import static org.wso2.carbon.identity.api.server.flow.management.v1.constants.FlowEndpointConstants.Executors.USER_RESOLVE_EXECUTOR;
 import static org.wso2.carbon.identity.api.server.flow.management.v1.constants.FlowEndpointConstants.Executors.USER_VERIFICATION_EXECUTOR;
 import static org.wso2.carbon.identity.flow.mgt.Constants.FlowTypes.PROFILE_UPDATE;
@@ -90,13 +89,5 @@ public class ProfileUpdateFlowMetaHandler extends AbstractMetaResponseHandler {
             requiredExecutorGroups.add(stepUpFactors);
         }
         return requiredExecutorGroups;
-    }
-
-    @Override
-    protected List<String> getLegacyExecutorBaseline() {
-
-        List<String> legacyExecutors = super.getLegacyExecutorBaseline();
-        legacyExecutors.remove(PASSWORD_PROVISIONING_EXECUTOR);
-        return legacyExecutors;
     }
 }
