@@ -136,8 +136,9 @@ paths:
         - Organization
   /organizations/check-handle:
     post:
-      summary: Check organization with given handle exist among the organizations hierarchy.
-      description: This API is used to check whether organization with particular handle exist or not.
+      summary: Check whether the given organization handle is available.
+      description: Checks whether an organization with the given handle exists anywhere in the server.
+        A handle is unique across the deployment because it is used as the tenant domain of the organization.
       operationId: organizationsCheckHandlePost
       requestBody:
         description: OrganizationHandleCheckPOSTRequest object containing the organization handle.
