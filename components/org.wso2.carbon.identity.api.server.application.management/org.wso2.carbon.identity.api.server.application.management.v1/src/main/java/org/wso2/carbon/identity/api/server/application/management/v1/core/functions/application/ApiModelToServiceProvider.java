@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2024, WSO2 LLC. (http://www.wso2.com).
+ * Copyright (c) 2019-2026, WSO2 LLC. (http://www.wso2.com).
  *
  * WSO2 LLC. licenses this file to you under the Apache License,
  * Version 2.0 (the "License"); you may not use this file except
@@ -63,6 +63,7 @@ public class ApiModelToServiceProvider implements ModelToDTO<ApplicationModel, A
         addAuthenticationSequence(application, applicationModel.getAuthenticationSequence());
         addProvisioningConfiguration(application, applicationModel.getProvisioningConfigurations());
         addAssociatedRolesConfigurations(application, applicationModel.getAssociatedRoles());
+        addLogoutReturnUrl(application, applicationModel.getLogoutReturnUrl());
 
         ApplicationDTO.Builder applicationDTOBuilder = new ApplicationDTO.Builder();
         applicationDTOBuilder.serviceProvider(application);
@@ -81,6 +82,13 @@ public class ApiModelToServiceProvider implements ModelToDTO<ApplicationModel, A
 
         if (inboundProtocolsModel != null) {
             new UpdateInboundProtocols().apply(application, inboundProtocolsModel);
+        }
+    }
+
+    private void addLogoutReturnUrl(ServiceProvider application, String logoutReturnUrl) {
+
+        if (StringUtils.isNotBlank(logoutReturnUrl)) {
+            new UpdateLogoutReturnUrl().apply(application, logoutReturnUrl);
         }
     }
 
